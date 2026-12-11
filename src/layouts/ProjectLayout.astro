@@ -1,6 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import TableOfContents from '@components/TableOfContents.astro';
+import ArrowIcon from '@components/ArrowIcon.astro';
 import { getLangFromUrl, formatLocalizedDate, useTranslations, type Language } from '../i18n/utils';
 
 interface Heading {
@@ -56,7 +57,8 @@ const getCleanSlug = (slug: string) => slug.replace(/^(pt|en)\//, '');
     <header class="project-page__header container-article">
       <div class="project-page__top-bar">
         <a href={projectsPrefix} class="project-page__back">
-          <span aria-hidden="true">←</span> {t('projects.backToProjects')}
+          <ArrowIcon direction="left" class="project-page__back-arrow" />
+          {t('projects.backToProjects')}
         </a>
 
         {(featured || status || role || date || readingTime) && (
@@ -191,6 +193,24 @@ const getCleanSlug = (slug: string) => slug.replace(/^(pt|en)\//, '');
 
   .project-page__back:hover {
     color: var(--color-accent);
+  }
+
+  .project-page__back :global(.project-page__back-arrow) {
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .project-page__back:hover :global(.project-page__back-arrow) {
+    transform: translateX(-3px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-page__back :global(.project-page__back-arrow) {
+      transition: none;
+    }
+
+    .project-page__back:hover :global(.project-page__back-arrow) {
+      transform: none;
+    }
   }
 
   .project-page__meta {

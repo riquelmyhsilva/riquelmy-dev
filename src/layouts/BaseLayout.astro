@@ -76,7 +76,9 @@ const enAlternateURL = !noindex ? new URL(getLocalizedPath(Astro.url.pathname, '
     <link rel="preload" href={interLatinWoff2} as="font" type="font/woff2" crossorigin />
 
     <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png" />
 
     <!-- Theme Initialization (prevents FOUC) -->
     <script is:inline data-astro-transition-persist="theme-init">

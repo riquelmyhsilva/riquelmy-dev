@@ -201,7 +201,7 @@ const currentPath = Astro.url.pathname;
   }
 
   .burger-line {
-    transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), opacity 150ms ease;
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
   }
 
   .burger-line--top {
@@ -233,13 +233,14 @@ const currentPath = Astro.url.pathname;
   .mobile-menu {
     display: grid;
     grid-template-rows: 1fr;
+    opacity: 1;
     transition:
-      grid-template-rows 240ms cubic-bezier(0.23, 1, 0.32, 1),
-      display 240ms;
-    transition-behavior: allow-discrete;
+      grid-template-rows 360ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 280ms ease;
   }
 
   .mobile-menu__inner {
+    min-height: 0;
     overflow: hidden;
     padding: 0 var(--layout-gutter);
   }
@@ -247,12 +248,16 @@ const currentPath = Astro.url.pathname;
   @starting-style {
     .mobile-menu {
       grid-template-rows: 0fr;
+      opacity: 0;
     }
   }
 
-  .mobile-menu:where([hidden], [data-closing]) {
+  .mobile-menu[data-closing] {
     grid-template-rows: 0fr;
-    transition-duration: 180ms;
+    opacity: 0;
+    transition:
+      grid-template-rows 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 240ms ease;
   }
 
   .mobile-menu[hidden] {
@@ -273,8 +278,7 @@ const currentPath = Astro.url.pathname;
     .mobile-menu {
       grid-template-rows: 1fr;
       opacity: 1;
-      transition: opacity 100ms ease, display 100ms;
-      transition-behavior: allow-discrete;
+      transition: opacity 120ms ease;
     }
 
     @starting-style {
@@ -284,10 +288,10 @@ const currentPath = Astro.url.pathname;
       }
     }
 
-    .mobile-menu:where([hidden], [data-closing]) {
+    .mobile-menu[data-closing] {
       grid-template-rows: 1fr;
       opacity: 0;
-      transition-duration: 100ms;
+      transition: opacity 120ms ease;
     }
   }
 
@@ -327,23 +331,6 @@ const currentPath = Astro.url.pathname;
     if (window.__mobileMenuBound) return;
     window.__mobileMenuBound = true;
 
-    var supportsDisplayTransition;
-    function canTransitionDisplay() {
-      if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
-      if (!window.CSS || typeof window.CSS.supports !== 'function' || !window.CSS.supports('transition-behavior', 'allow-discrete') || !document.body) {
-        supportsDisplayTransition = false;
-        return false;
-      }
-      var probe = document.createElement('div');
-      probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
-      document.body.appendChild(probe);
-      getComputedStyle(probe).display;
-      probe.style.display = 'none';
-      supportsDisplayTransition = getComputedStyle(probe).display === 'block';
-      probe.remove();
-      return supportsDisplayTransition;
-    }
-
     function getElements() {
       return {
         toggle: document.getElementById('mobile-menu-toggle'),
@@ -363,18 +350,20 @@ const currentPath = Astro.url.pathname;
         return;
       }
 
-      if (instant || (els.menu.hidden && !els.menu.hasAttribute('data-closing'))) {
+      if (instant || els.menu.hidden) {
         els.menu.removeAttribute('data-closing');
         els.menu.hidden = true;
         return;
       }
 
-      if (canTransitionDisplay()) {
-        els.menu.hidden = true;
+      if (els.menu.hasAttribute('data-closing')) {
         return;
       }
 
       els.menu.setAttribute('data-closing', '');
+      // Force style resolution so CSS transitions start before querying getAnimations().
+      getComputedStyle(els.menu).gridTemplateRows;
+
       var animations = typeof els.menu.getAnimations === 'function' ? els.menu.getAnimations() : [];
       if (animations.length === 0) {
         els.menu.removeAttribute('data-closing');
@@ -384,7 +373,7 @@ const currentPath = Astro.url.pathname;
 
       Promise.race([
         Promise.allSettled(animations.map(function(a) { return a.finished; })),
-        new Promise(function(resolve) { window.setTimeout(resolve, 250); })
+        new Promise(function(resolve) { window.setTimeout(resolve, 420); })
       ]).then(function() {
         if (els.menu.hasAttribute('data-closing')) {
           els.menu.removeAttribute('data-closing');

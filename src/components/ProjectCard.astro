@@ -1,5 +1,6 @@
 ---
 import { getLangFromUrl, useTranslations, type Language } from '../i18n/utils';
+import ArrowIcon from './ArrowIcon.astro';
 
 interface Props {
   title: string;
@@ -55,7 +56,8 @@ const projectHref = cleanSlug
     </div>
     {projectHref && (
       <span class="project-card__details-hint" aria-hidden="true">
-        {t('projects.viewDetails')} →
+        {t('projects.viewDetails')}
+        <ArrowIcon direction="right" class="project-card__arrow" />
       </span>
     )}
   </footer>
@@ -178,15 +180,36 @@ const projectHref = cleanSlug
   }
 
   .project-card__details-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
     font-size: 0.8125rem;
     font-weight: 500;
     color: var(--color-text-muted);
-    transition: color 0.15s ease, transform 0.15s ease;
+    pointer-events: none;
+    transition: color 0.15s ease;
+  }
+
+  .project-card__details-hint :global(.project-card__arrow) {
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .project-card:has(a.card-link:hover) .project-card__details-hint {
     color: var(--color-accent);
-    transform: translateX(2px);
+  }
+
+  .project-card:has(a.card-link:hover) .project-card__details-hint :global(.project-card__arrow) {
+    transform: translateX(3px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-card__details-hint :global(.project-card__arrow) {
+      transition: none;
+    }
+
+    .project-card:has(a.card-link:hover) .project-card__details-hint :global(.project-card__arrow) {
+      transform: none;
+    }
   }
 
   .visually-hidden:where(:not(:focus-within, :active)) {

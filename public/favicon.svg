@@ -1,4 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="6" fill="#0f0f0f"/>
-  <text x="16" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="16" fill="#ff8000">rx</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <!-- Carbon black sphere body with soft upper-left lighting -->
+    <radialGradient id="body" cx="42%" cy="38%" r="64%" fx="34%" fy="28%">
+      <stop offset="0%" stop-color="#3a332f"/>
+      <stop offset="32%" stop-color="#1a181b"/>
+      <stop offset="68%" stop-color="#0d0d0f"/>
+      <stop offset="100%" stop-color="#080809"/>
+    </radialGradient>
+
+    <!-- Luminous orange Fresnel rim glow wrapping around the sphere -->
+    <radialGradient id="rim" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff8000" stop-opacity="0"/>
+      <stop offset="62%" stop-color="#ff6a00" stop-opacity="0"/>
+      <stop offset="82%" stop-color="#ff7300" stop-opacity="0.38"/>
+      <stop offset="94%" stop-color="#ff8c1a" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#ffb366" stop-opacity="0.98"/>
+    </radialGradient>
+
+    <!-- Warm orange directional glow on lower-right curve -->
+    <radialGradient id="orange-glow" cx="76%" cy="74%" r="56%">
+      <stop offset="0%" stop-color="#ff9933" stop-opacity="0.88"/>
+      <stop offset="38%" stop-color="#ff8000" stop-opacity="0.42"/>
+      <stop offset="72%" stop-color="#cc5200" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ff8000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Soft upper-left satin specular highlight -->
+    <radialGradient id="specular" cx="34%" cy="30%" r="28%">
+      <stop offset="0%" stop-color="#fff0e0" stop-opacity="0.58"/>
+      <stop offset="40%" stop-color="#ffb066" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#ff8000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <circle cx="32" cy="32" r="30" fill="url(#body)"/>
+  <circle cx="32" cy="32" r="30" fill="url(#orange-glow)"/>
+  <circle cx="32" cy="32" r="30" fill="url(#rim)"/>
+  <circle cx="32" cy="32" r="30" fill="url(#specular)"/>
 </svg>
