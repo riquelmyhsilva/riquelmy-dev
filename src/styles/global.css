@@ -66,8 +66,8 @@
 :root {
   --header-height: 3.75rem;
   --scroll-margin-top: calc(var(--header-height) + 1.5rem);
-  --layout-gutter: clamp(1.5rem, 8vw, 10rem);
-  --layout-max-width: 1920px;
+  --layout-gutter: clamp(1.5rem, 8vw, 7.5rem);
+  --layout-max-width: 1440px;
 }
 
 /* ============================================
@@ -336,10 +336,8 @@ html.light .astro-code span {
 .container-main {
   width: 100%;
   max-width: var(--layout-max-width);
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: var(--layout-gutter);
-  padding-right: var(--layout-gutter);
+  margin-inline: auto;
+  padding-inline: var(--layout-gutter);
 }
 
 .container-article {
